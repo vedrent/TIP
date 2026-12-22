@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tip5_test
+      POSTGRES_PASSWORD: ${PGPASS:?set PGPASS}
+    ports: ["127.0.0.1:15405:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 25
+      timeout: 3s

@@ -1,0 +1,172 @@
+basePath: /api/v1
+definitions:
+  core.Note:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  core.NoteCreate:
+    properties:
+      content:
+        example: API
+        type: string
+      title:
+        example: Go
+        type: string
+    required:
+    - title
+    type: object
+  core.NoteUpdate:
+    properties:
+      content:
+        type: string
+      title:
+        type: string
+    type: object
+  handlers.Problem:
+    properties:
+      error:
+        type: string
+    type: object
+info:
+  contact: {}
+  title: Notes API
+  version: "1.0"
+paths:
+  /notes:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/core.Note'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+      summary: List notes
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note
+        in: body
+        name: note
+        required: true
+        schema:
+          $ref: '#/definitions/core.NoteCreate'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+      summary: Create notes
+  /notes/{id}:
+    delete:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: ""
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+      summary: Delete notes
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+      summary: Get notes
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Note
+        in: body
+        name: note
+        required: true
+        schema:
+          $ref: '#/definitions/core.NoteUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.Problem'
+      summary: Patch notes
+swagger: "2.0"
